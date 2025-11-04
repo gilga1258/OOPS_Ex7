@@ -1,0 +1,91 @@
+package ex07;
+
+import java.util.Scanner;
+
+class LengthException extends Exception {
+    public LengthException(String message) {
+        super(message);
+    }
+}
+
+class FailedException extends Exception {
+    public FailedException(String message) {
+        super(message);
+    }
+}
+
+class NotFirstClassException extends Exception {
+    public NotFirstClassException(String message) {
+        super(message);
+    }
+}
+
+class Student {
+    private String name;
+    private int mark1, mark2, mark3;
+    private double averageMarks;
+
+    public Student(String name, int mark1, int mark2, int mark3)
+            throws LengthException, FailedException, NotFirstClassException {
+
+        this.name = name;
+        this.mark1 = mark1;
+        this.mark2 = mark2;
+        this.mark3 = mark3;
+
+        if (name.length() > 7) {
+            throw new LengthException("Name length cannot exceed 7 characters.");
+        }
+
+        this.averageMarks = (double) (mark1 + mark2 + mark3) / 3;
+
+        if (averageMarks < 50) {
+            throw new FailedException("Student failed with an average of " + String.format("%.2f", averageMarks));
+        } else if (averageMarks < 75) {
+            throw new NotFirstClassException("Student did not achieve first class with an average of " + String.format("%.2f", averageMarks));
+        }
+    }
+
+    public void displayStudentDetails() {
+        System.out.println("Student Name: " + name);
+        System.out.println("Marks: " + mark1 + ", " + mark2 + ", " + mark3);
+        System.out.println("Average Marks: " + String.format("%.2f", averageMarks));
+        System.out.println("Status: Passed with First Class!");
+    }
+}
+
+// Main class
+public class exceptionhandling {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter student name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Enter mark for subject 1: ");
+        int m1 = scanner.nextInt();
+
+        System.out.print("Enter mark for subject 2: ");
+        int m2 = scanner.nextInt();
+
+        System.out.print("Enter mark for subject 3: ");
+        int m3 = scanner.nextInt();
+
+        try {
+            Student student = new Student(name, m1, m2, m3);
+            student.displayStudentDetails();
+        } 
+        catch (LengthException e) {
+            System.err.println("Error: " + e.getMessage());
+        } 
+        catch (FailedException e) {
+            System.err.println("Error: " + e.getMessage());
+        } 
+        catch (NotFirstClassException e) {
+            System.err.println("Warning: " + e.getMessage());
+        } 
+        finally {
+            scanner.close();
+        }
+    }
+}
